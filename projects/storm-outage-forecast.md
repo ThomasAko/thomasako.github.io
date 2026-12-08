@@ -12,9 +12,9 @@
 
 ## Why it matters
 
-When a hurricane or a derecho is on the way, utilities and their mutual-assistance partners decide the afternoon before where to pre-stage line crews. Crews are expensive, there are only so many of them, and a crew staged in the wrong county is a crew missing from the right one. In practice the decision often rests on a rule of thumb: send crews where the forecast wind is strongest.
+When a hurricane or a derecho is on the way, utilities and their mutual-assistance partners decide the afternoon before where to pre-stage line crews. Crews are expensive, there are only so many of them, and a crew staged in the wrong county is a crew missing from the right one. Utilities make that call with meteorologists, vendor forecasts and experience; the simplest version is a rule of thumb: send crews where the forecast wind is strongest. That rule is the baseline here.
 
-I framed this the way a consulting engagement would. The client is a regional mutual-assistance group sharing a fixed pool of crews. The business question is how many crews to send to each county tomorrow, and what a better forecast is worth in dollars compared with the wind rule they use today.
+I framed this the way a consulting engagement would. The client is a regional mutual-assistance group sharing a fixed pool of crews. The business question is how many crews to send to each county tomorrow, and what a better forecast is worth in dollars compared with a simple wind-threshold rule.
 
 ## The data science problem
 
@@ -47,7 +47,7 @@ Both runs below are on Databricks Free Edition, so the forecast uses every third
 
 I ran it twice. Version 1 was a quick demo: one year of training (2023), tested on the second half of 2024. It ranked risk well but badly underestimated the size of hurricanes, which made sense once I saw that 2023 had no storm of that scale to learn from. Version 2 trains on **2020-2022** (including Hurricanes Laura, Ida and Ian), validates on 2023 and is tested once on **all of 2024**.
 
-### The forecast ranks risk far better than current practice
+### The forecast ranks risk far better than simple rules
 
 ```{image} ../_static/figs/storm/pr_auc_v2.png
 :alt: PR-AUC by severity level for the model, county history and forecast peak gust, with the base rate
@@ -75,7 +75,7 @@ The model beats both rules of thumb at every severity level, and the gap is wide
 With 100 crews per Census division per day:
 
 - The model's allocation is the **only policy that beats staging nothing** over the year (+\$14.4 M). The gust rule, with its threshold tuned on 2023, loses \$266 M, because it sends crews to many windy counties that never lose power.
-- The model beats the gust rule in **all 72** cost scenarios I tested, varying the crew budget, crew cost, value per customer-hour and achievable speed-up. So the comparison with today's practice does not hinge on my assumptions.
+- The model beats the gust rule in **all 72** cost scenarios I tested, varying the crew budget, crew cost, value per customer-hour and achievable speed-up. That claim does not hinge on my assumptions; whether staging pays at all does. The model beats staging nothing in 40 of the 72 scenarios, mostly where an hour without power is worth a lot relative to a crew-day.
 - It still captures only **2%** of the \$604 M that perfect foresight shows is available. False alarms on ordinary days cancel most of what it earns during storms.
 
 ### Hurricane replays
