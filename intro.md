@@ -28,8 +28,15 @@ Going forward, I want to build machine learning models that turn telemetry from 
 
 ## Featured projects
 
-::::{grid} 1 1 2 3
+::::{grid} 1 1 2 2
 :gutter: 3
+
+:::{grid-item-card} Storm outage forecasting and crew allocation
+:link: projects/storm-outage-forecast
+:link-type: doc
+:img-top: _static/figs/storm/storm_replays_v2.png
+Day-ahead outage forecasts for every US county from NOAA's HRRR model, turned into a crew allocation. PySpark, Databricks and AWS.
+:::
 
 :::{grid-item-card} Predicting battery life from 100 cycles
 :link: projects/fastcharge-classification

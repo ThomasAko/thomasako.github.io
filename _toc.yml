@@ -3,6 +3,7 @@ root: intro
 parts:
   - caption: Projects
     chapters:
+      - file: projects/storm-outage-forecast
       - file: projects/fastcharge-classification
       - file: projects/qm7-energy-classification
       - file: projects/battery-fit-agent
