@@ -16,11 +16,11 @@ html:
   use_issues_button: false
   home_page_in_navbar: true
   favicon: _static/logo.png
-  extra_footer: |
-   <script data-goatcounter="https://thomasako.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 sphinx:
   config:
+    html_js_files:
+      - goatcounter.js
     html_show_copyright: true
     html_theme_options:
       show_toc_level: 2
